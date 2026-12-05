@@ -476,6 +476,11 @@ int main(void) {
             if (rec_idx[i] == bf_idx[j]) match_bf++;
         }
     }
+    printf("XPv4 idx:");
+    for (int i = 0; i < K_SPARSE; i++) printf(" %u", rec_idx[i]);
+    printf("\nBF   idx:");
+    for (int i = 0; i < K_SPARSE; i++) printf(" %u", bf_idx[i]);
+    printf("\n");
     printf("[XENO-OMP 8-Sparse / 1M Atoms] XPv4: %.3f ms (ck=%llu/%llu=%.4f%%) vs BF: %.2f ms -> %.1fx | Support=%d/8 Exact, BF-Match=%d/8, ||r||_2=%.2e\n",
            dt_xp, (unsigned long long)total_ck, (8ULL * N_CHUNKS),
            100.0 * (double)total_ck / (double)(8ULL * N_CHUNKS),

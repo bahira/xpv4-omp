@@ -31,9 +31,23 @@ atoms and leaves a large residual (0.534). A 16,384x overcomplete Gabor
 dictionary is highly coherent, so OMP's greedy support selection is unstable
 regardless of how exact the argmax is.
 
+This was checked with a third, independent implementation
+([`diag_omp.py`](diag_omp.py), plain numpy): it selects the *identical* support
+
+    224333 701999 541699 1002320 112 418153 843697 150592
+
+as both the C brute force and XPv4, with the same residual (0.5344). Three
+implementations agreeing rules out a search bug; the failure is the algorithm.
+
+The cause is measured: the maximum pairwise coherence among the planted atoms
+is **0.502**, against OMP's sufficient recovery condition `mu < 1/(2K-1) =
+0.067` for K=8. The two closest atoms (12345 and 118902) already have 0.502, so
+even K=2 fails (0/2 recovered); K=1 recovers exactly. The curve is in
+`diag_omp.py` output.
+
 So the pasted label "Compressed Sensing Exact" is not supported by the run: what
 is exact is the search, not the recovery. The author's 11.3x was on 8 cores;
-here it is 3.1x.
+here it is 2.8-3.1x.
 
 ## Honest limits
 
